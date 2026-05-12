@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Just One Question 💗</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffd1e8, #ff9acb);
+    overflow: hidden;
+    color: #7a003c;
+  }
+
+  .page {
+    display: none;
+    height: 100vh;
+    width: 100%;
+    padding: 30px;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .page.active {
+    display: flex;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.85);
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 700px;
+    box-shadow: 0 20px 40px rgba(255, 0, 100, 0.25);
+    animation: fadeUp 0.8s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    margin-bottom: 20px;
+  }
+
+  p {
+    line-height: 1.7;
+    font-size: 1.05rem;
+  }
+
+  button {
+    margin-top: 25px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 999px;
+    font-size: 1rem;
+    cursor: pointer;
+    background: #ff4f9a;
+    color: white;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 10px 20px rgba(255, 79, 154, 0.4);
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(255, 79, 154, 0.5);
+  }
+
+  .buttons {
+    position: relative;
+    margin-top: 30px;
+    height: 120px;
+  }
+
+  #noBtn {
+    position: absolute;
+    background: #ffc1d9;
+    color: #7a003c;
+  }
+
+  .summary {
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-top: 20px;
+    color: #ff2f85;
+  }
+
+  /* Heart trail */
+  .heart {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    background: pink;
+    transform: rotate(45deg);
+    pointer-events: none;
+    animation: floatUp 1s ease forwards;
+  }
+
+  .heart::before,
+  .heart::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: pink;
+    border-radius: 50%;
+  }
+
+  .heart::before {
+    top: -6px;
+    left: 0;
+  }
+
+  .heart::after {
+    left: -6px;
+    top: 0;
+  }
+
+  @keyframes floatUp {
+    from { opacity: 1; transform: translateY(0) rotate(45deg); }
+    to { opacity: 0; transform: translateY(-30px) rotate(45deg); }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <div class="card">
+    <p>
+      I wasn’t planning to say this so soon, but you make it hard to stay quiet.
+      Beberapa hari terakhir, talking to you feels way too good to be called “biasa”.
+      You make my days more fun, more alive, and yeah, you’ve been on my mind more than I expected.
+      <br><br>
+      I like the way you talk, the way you think, and the way you make things feel easy.
+      So before I say anything further, I just want you to know one thing:
+      <strong>I’m into you</strong> and I’m saying this because I want you to know,
+      not because I’m unsure.
+      <br><br>
+      I’ve said what I needed to say and I think you already know where this is going.
+      Check the button below. I think you’ll like the question.
+    </p>
+
+    <button onclick="goToPage(2)">don’t keep me waiting</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <div class="card">
+    <h1>Will you be my girlfriend?</h1>
+
+    <div class="buttons">
+      <button onclick="goToPage(3)">Yes I do</button>
+      <button id="noBtn">No, leave me alone</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <div class="card">
+    <h1>💗 Answer Received 💗</h1>
+    <div class="summary">Yes, I do.</div>
+  </div>
+</div>
+
+<script>
+  function goToPage(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page' + page).classList.add('active');
+  }
+
+  // Tricky "No" button
+  const noBtn = document.getElementById('noBtn');
+
+  noBtn.addEventListener('mouseenter', () => {
+    const parent = noBtn.parentElement;
+    const maxX = parent.offsetWidth - noBtn.offsetWidth;
+    const maxY = parent.offsetHeight - noBtn.offsetHeight;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.left = randomX + 'px';
+    noBtn.style.top = randomY + 'px';
+  });
+
+  // Heart trail
+  document.addEventListener('mousemove', (e) => {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = e.clientX + 'px';
+    heart.style.top = e.clientY + 'px';
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 1000);
+  });
+</script>
+
+</body>
+</html>
